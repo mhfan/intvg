@@ -11,12 +11,11 @@ echo "Layout 3rdparty libraries..."
 
 B2D_GIT=https://github.com/mhfan/blend2d # patch to use single precision floating point instead
 B2D_GIT=https://github.com/blend2d/blend2d.git
-ASMJIT_COMMIT=0bd5787b54b575ed94bf32ac452153b34385c514
-BLEND2D_COMMIT=6dbc2cefbc996379e07104e34519a440b49b15d7
 [ -e asmjit  ] || git clone https://github.com/asmjit/asmjit.git
 [ -e blend2d ] || git clone $B2D_GIT
-git -C asmjit checkout --detach "$ASMJIT_COMMIT"
-git -C blend2d checkout --detach "$BLEND2D_COMMIT"
+
+git -C asmjit checkout --detach 0bd5787b
+git -C blend2d checkout --detach 6dbc2cef
 
 GPAC=~/Devel/gpac
 GPAC_GIT=https://github.com/gpac/gpac.git
