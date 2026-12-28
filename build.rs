@@ -287,7 +287,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut base = cc::Build::new();
     configure_b2d(&mut base, &b2d_src, &jit_src, &base_flags, &build_defines)?;
     base.files(baseline).files(glob::glob(&format!("{}/**/*.cpp",
-        jit_src.display()))?.filter_map(Result::ok)).compile(module);
+        jit_src.display()))?.filter_map(Result::ok).filter(|path|
+        !path.file_stem().and_then(|v| v.to_str())
+            .is_some_and(|stem| stem.contains("_test")))).compile(module);
 
     for group in groups.iter().filter(|group| group.enabled && !group.files.is_empty()) {
         let mut build = cc::Build::new();   build.flags(group.flags);
