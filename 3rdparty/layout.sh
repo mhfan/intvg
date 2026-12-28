@@ -11,11 +11,8 @@ echo "Layout 3rdparty libraries..."
 
 B2D_GIT=https://github.com/mhfan/blend2d # patch to use single precision floating point instead
 B2D_GIT=https://github.com/blend2d/blend2d.git
-[ -e asmjit  ] || git clone https://github.com/asmjit/asmjit.git
-[ -e blend2d ] || git clone $B2D_GIT
-
-git -C asmjit checkout --detach 0bd5787b
-git -C blend2d checkout --detach 6dbc2cef
+[ -e asmjit  ] || git clone --revision 0bd5787b https://github.com/asmjit/asmjit.git
+[ -e blend2d ] || git clone --revision 6dbc2cef$B2D_GIT
 
 GPAC=~/Devel/gpac
 GPAC_GIT=https://github.com/gpac/gpac.git
@@ -30,7 +27,7 @@ touch evg/gpac/{Remotery,config_file,configuration,main,module,version,rmt_ws}.h
 }
 
 # GPAC maps stricmp/strnicmp to the POSIX declarations, but setup.h did not
-# include the header that provides them on Linux systems.
+# include the header that provides them on Linux systems. XXX: from GCC-14
 if ! sed -n '/\/\*UNIX likes\*\//,/^#include <assert.h>$/p' evg/gpac/setup.h |
 	grep -q '#include <strings.h>'; then
 	sed -i '/\/\*UNIX likes\*\//,/^#include <assert.h>$/ {
