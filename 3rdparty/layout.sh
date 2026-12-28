@@ -20,13 +20,7 @@ git -C blend2d checkout --detach 6dbc2cef
 GPAC=~/Devel/gpac
 GPAC_GIT=https://github.com/gpac/gpac.git
 GPAC_GIT=https://github.com/mhfan/gpac # patch to fix for GPAC_FIXED_POINT
-if [ -d "$GPAC" ]; then
-:;
-elif [ -d "$CUR/gpac" ]; then
-GPAC=$CUR/gpac
-else
-git clone "$GPAC_GIT" "$CUR/gpac" && GPAC=$CUR/gpac
-fi
+[ -d $GPAC ] || { git clone $GPAC_GIT && GPAC=$CUR/gpac; }
 
 [ -e evg/ftgrays.c ] || {
 ln -s $GPAC/src/evg/{ftgrays.c,rast_soft.h,stencil.c,surface.c,raster_{argb,rgb,565,yuv}.c,raster3d.c} evg/;
@@ -37,19 +31,18 @@ touch evg/gpac/{Remotery,config_file,configuration,main,module,version,rmt_ws}.h
 
 # GPAC maps stricmp/strnicmp to the POSIX declarations, but setup.h did not
 # include the header that provides them on Linux systems.
-grep -q '#include <strings.h>' evg/gpac/setup.h ||
-	sed -i '/#include <string.h>/a #include <strings.h>' evg/gpac/setup.h
+if ! sed -n '/\/\*UNIX likes\*\//,/^#include <assert.h>$/p' evg/gpac/setup.h |
+	grep -q '#include <strings.h>'; then
+	sed -i '/\/\*UNIX likes\*\//,/^#include <assert.h>$/ {
+		/#include <string.h>/a\
+#include <strings.h>
+	}' evg/gpac/setup.h
+fi
 
 FT2=~/Devel/freetype2
 FT2_GIT=https://git.savannah.gnu.org/git/freetype/freetype2.git
 FT2_GIT=https://github.com/mhfan/freetype2
-if [ -d "$FT2" ]; then
-:;
-elif [ -d "$CUR/freetype2" ]; then
-FT2=$CUR/freetype2
-else
-git clone "$FT2_GIT" "$CUR/freetype2" && FT2=$CUR/freetype2
-fi
+[ -d $FT2  ] || { git clone $FT2_GIT && FT2=$CUR/freetype2; }
 
 [ -e ftg/ftgrays.c ] || {
 ln -s $FT2/{include/freetype/ftimage.h,src/smooth/ftgrays.[ch],src/raster/ft{misc.h,raster.c}} ftg/;
