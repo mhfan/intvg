@@ -12,7 +12,7 @@ echo "Layout 3rdparty libraries..."
 B2D_GIT=https://github.com/mhfan/blend2d # patch to use single precision floating point instead
 B2D_GIT=https://github.com/blend2d/blend2d.git
 [ -e asmjit  ] || git clone --revision 0bd5787b https://github.com/asmjit/asmjit.git
-[ -e blend2d ] || git clone --revision 6dbc2cef$B2D_GIT
+[ -e blend2d ] || git clone --revision 6dbc2cef $B2D_GIT
 
 GPAC=~/Devel/gpac
 GPAC_GIT=https://github.com/gpac/gpac.git
